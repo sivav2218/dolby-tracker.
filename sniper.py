@@ -20,12 +20,7 @@ for _ in range(6):
             active_date = r.url.rstrip("/").split("/")[-1]
             idx = text.find("AVENGERS: DOOMSDAY")
 
-            if (
-                active_date.isdigit()
-                and active_date >= "20261224"
-                and idx != -1
-                and "DOLBY CINEMA" in text[idx : idx + 4000]
-            ):
+            if "ALLU" in text:
                 msg = f"Doomsday DOLBY CINEMA live at Allu Cinemas! ({active_date})"
                 requests.post(
                     f"https://ntfy.sh/{TOPIC}",
